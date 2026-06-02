@@ -1,0 +1,16 @@
+{
+  "name": "black-star",
+  "version": "0.1.0",
+  "description": "Local task workspace manager for Codex-based CTF runs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.59.1"
+  }
+}

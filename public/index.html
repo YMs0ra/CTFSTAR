@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLACK_STAR</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="panel sidebar">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Workspace Matrix</p>
+            <h1>BLACK_STAR</h1>
+          </div>
+          <button class="ghost-button full-button" id="newTaskButton" type="button">新建任务</button>
+        </div>
+        <div class="sidebar-meta">
+          <span>每个任务 = 1 个 Codex</span>
+          <span>主记忆 = ctf_memory.md</span>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </aside>
+
+      <main class="panel main-panel">
+        <section class="main-header">
+          <div>
+            <p class="eyebrow">Current Task</p>
+            <h2 id="taskTitle">选择一个任务</h2>
+            <p class="task-path" id="taskPath">左侧创建任务后开始。</p>
+          </div>
+          <div class="header-actions">
+            <button class="primary-button" id="launchButton" type="button" disabled>YOLO 启动</button>
+            <button class="ghost-button" id="autoModeButton" type="button" disabled>自动模式：关</button>
+            <button class="ghost-button" id="restartSessionButton" type="button" disabled>重开会话</button>
+            <button class="ghost-button danger-button" id="stopSessionButton" type="button" disabled>强制停止</button>
+            <button class="ghost-button danger-button" id="deleteTaskButton" type="button" disabled>删除任务</button>
+          </div>
+        </section>
+
+        <section class="status-grid">
+          <article class="meta-card">
+            <p class="label">工作目录 / 记忆目录</p>
+            <p class="mono card-value" id="memoryDirectory">-</p>
+          </article>
+          <article class="meta-card">
+            <p class="label">当前会话</p>
+            <p class="mono card-value" id="sessionMeta">-</p>
+          </article>
+          <article class="meta-card">
+            <p class="label">上下文进度</p>
+            <p class="mono card-value" id="contextMeta">-</p>
+          </article>
+        </section>
+
+        <section class="system-issues" id="systemIssues" hidden></section>
+
+        <section class="inline-alert" id="inlineAlert" hidden></section>
+
+        <section class="transcript-panel">
+          <div class="section-head">
+            <h3>Codex / User</h3>
+            <span class="section-note" id="transcriptHint">当前任务会话转录</span>
+          </div>
+          <div class="transcript-list" id="transcriptList"></div>
+          <div class="chat-composer">
+            <textarea id="chatInput" class="chat-input" spellcheck="false" placeholder="直接给当前任务的 Codex 发消息"></textarea>
+            <div class="chat-actions">
+              <span class="section-note" id="chatState">前端直接对话</span>
+              <button class="primary-button" id="sendMessageButton" type="button" disabled>发送</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel prompt-panel">
+        <section class="section-block quick-section">
+          <div class="section-head">
+            <h3>快捷语句</h3>
+            <span class="section-note">一行一条，可直发 / 删除</span>
+          </div>
+          <textarea id="promptEditor" class="prompt-editor" spellcheck="false" placeholder="这里写自定义快捷语句，一行一条"></textarea>
+          <button class="primary-button" id="savePromptsButton" type="button" disabled>保存快捷语句</button>
+          <div class="chip-list" id="promptChips"></div>
+        </section>
+
+        <section class="section-block grow alerts-section">
+          <div class="section-head">
+            <h3>提示</h3>
+          </div>
+          <div class="alert-list" id="alertList"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="taskModal" class="task-modal" hidden>
+      <form id="taskForm" class="task-form">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">New Task</p>
+            <h3>创建任务工作目录</h3>
+          </div>
+          <button class="ghost-button" id="cancelTaskButton" type="button">关闭</button>
+        </div>
+        <label>
+          <span>任务名</span>
+          <input id="taskNameInput" name="name" type="text" required placeholder="例如：靶机一 / 资产-A" />
+        </label>
+        <label>
+          <span>URL</span>
+          <input id="taskUrlInput" name="url" type="text" placeholder="https://target.example" />
+        </label>
+        <button class="primary-button wide-button" type="submit">创建</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
